@@ -1,0 +1,27 @@
+[package]
+name = "cacheable"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Jason Colburne"]
+description = "Type-safe caching with pluggable backends"
+
+[features]
+default = []
+redis = ["dep:redis"]
+
+[dependencies]
+cacheable-derive = { path = "../cacheable-derive" }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync"] }
+tracing = "0.1"
+
+# Optional Redis backend
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+testcontainers = "0.26"
+testcontainers-modules = { version = "0.14", features = ["redis"] }

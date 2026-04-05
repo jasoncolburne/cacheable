@@ -19,9 +19,9 @@ tokio = { version = "1", features = ["sync"] }
 tracing = "0.1"
 
 # Optional Redis backend
-redis = { version = "0.27", features = ["tokio-comp", "connection-manager"], optional = true }
+redis = { version = "1.1", features = ["tokio-comp", "connection-manager"], optional = true }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full"] }
-testcontainers = "0.26"
-testcontainers-modules = { version = "0.14", features = ["redis"] }
+testcontainers = "0.27"
+testcontainers-modules = { version = "0.15", features = ["redis"] }
